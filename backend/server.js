@@ -77,14 +77,18 @@ const extraOrigins = (process.env.ALLOWED_ORIGINS || "")
   .filter(Boolean);
 const allowedOrigins = new Set([...defaultAllowedOrigins, ...extraOrigins]);
 
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.has(origin)) {
-      return callback(null, true);
-    }
-    return callback(new Error("Origen no permitido por CORS"));
-  },
-  credentials: true
+app.use(cors((req, callback) => {
+  const origin = req.headers.origin;
+  const proto = (req.headers["x-forwarded-proto"] || req.protocol || "http").split(",")[0].trim();
+  const host = req.headers.host;
+  const isSameOrigin = Boolean(
+    host && (origin === `${proto}://${host}` || origin === `https://${host}` || origin === `http://${host}`)
+  );
+
+  if (!origin || isSameOrigin || allowedOrigins.has(origin)) {
+    return callback(null, { origin: true, credentials: true });
+  }
+  return callback(new Error("Origen no permitido por CORS"));
 }));
 app.use(express.json());
 
@@ -200,7 +204,7 @@ app.post("/api/ctf/verify", limitarIntentosCtf, (req, res) => {
 
   if (crypto.timingSafeEqual(hashIngresado, hashCorrecto)) {
     const token = crearTokenCtf();
-    const esHttps = req.secure || req.headers["x-forwarded-proto"] === "https" || process.env.NODE_ENV === "production";
+    const esHttps = req.secure || req.headers["x-forwarded-proto"] === "https";
     const secureAttr = esHttps ? "; Secure" : "";
     res.setHeader(
       "Set-Cookie",
