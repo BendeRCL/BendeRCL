@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Desafío CTF de Planet Express para acceder al Currículum Vitae">
+    <meta name="author" content="BendeRCL">
+    <title>CTF: Averiguame - Planet Express</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ctf-styles.css">
+</head>
+
+<body>
+    <!--
+        ==========================================================
+        [BITÁCORA SECRETA DE BENDER - PARTE 1/3]
+        ¡Bien hecho, intruso! Encontraste la primera pista en el HTML.
+        Fragmento codificado en Base64: QjNORDNS
+        (Tip: decodifícalo con atob('QjNORDNS') en la consola)
+        ==========================================================
+    -->
+    <header class="header">
+        <nav class="navbar" aria-label="Navegación principal">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1 class="logo">🚀 Planet Express</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="ctf.html" class="nav-link api-nav-active" aria-current="page">Averiguame</a></li>
+                    <li><a href="index.html#personajes" class="nav-link">Personajes</a></li>
+                    <li><a href="index.html#caracteristicas" class="nav-link">Servicios</a></li>
+                    <li><a href="api.html" class="nav-link">Tripulacion (API)</a></li>
+                    <li><a href="trabajo.html" class="nav-link">Trabajo (PostgreSQL)</a></li>
+                    <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+
+                <a href="index.html" class="btn-whatsapp">
+                    Volver al Inicio
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="ctf-main">
+        <section class="ctf-card" aria-labelledby="ctf-title">
+            <div class="ctf-badge">🔐 PROTOCOLO DE SEGURIDAD PLANET EXPRESS</div>
+            <h2 id="ctf-title" class="ctf-title">Desafío CTF: <span class="hero-highlight">Averíguame</span></h2>
+            <p class="ctf-subtitle">
+                El archivo confidencial <code>curriculum.html</code> está protegido.
+                Para demostrar tus habilidades de ciberseguridad y acceder al Currículum Vitae,
+                encuentra las <strong>3 partes</strong> de la bandera y ármala con el formato:
+                <code class="flag-format">FLAG{PARTE1_PARTE2_PARTE3}</code>
+            </p>
+
+            <div id="ctfLockedAlert" class="ctf-alert ctf-alert-warn" hidden>
+                ⚠️ Acceso denegado a <code>curriculum.html</code>. Primero debes resolver el CTF e ingresar la flag válida.
+            </div>
+
+            <div class="ctf-missions">
+                <article class="mission-box">
+                    <div class="mission-header">
+                        <span class="mission-num">01</span>
+                        <h3>Inspección de Código Fuente</h3>
+                    </div>
+                    <p>Bender dejó un mensaje oculto en el código HTML de esta página. Revisa los comentarios del código fuente (<code>Ctrl + U</code> o <em>Inspeccionar elemento</em>) y decodifica el Base64.</p>
+                </article>
+
+                <article class="mission-box">
+                    <div class="mission-header">
+                        <span class="mission-num">02</span>
+                        <h3>Consola del Navegador</h3>
+                    </div>
+                    <p>Abre las DevTools (<code>F12</code>) y revisa la pestaña <strong>Console</strong>. Allí encontrarás la segunda parte codificada en <strong>Hexadecimal</strong>.</p>
+                </article>
+
+                <article class="mission-box">
+                    <div class="mission-header">
+                        <span class="mission-num">03</span>
+                        <h3>Tráfico de Red (HTTP Headers)</h3>
+                    </div>
+                    <p>Abre la pestaña <strong>Network / Red</strong> en DevTools, presiona el botón de escaneo e inspecciona las cabeceras de respuesta (<em>Response Headers</em>) de la API.</p>
+                    <button id="btnEscanear" type="button" class="btn-scan">
+                        📡 Escanear transmisión de la nave
+                    </button>
+                    <p id="scanStatus" class="scan-status" aria-live="polite"></p>
+                </article>
+            </div>
+
+            <form id="ctfForm" class="ctf-form" novalidate>
+                <label for="flagInput" class="ctf-label">Ingresa la Flag completa:</label>
+                <div class="ctf-input-row">
+                    <input
+                        id="flagInput"
+                        name="flag"
+                        type="text"
+                        class="ctf-input"
+                        placeholder="FLAG{..._..._...}"
+                        autocomplete="off"
+                        spellcheck="false"
+                        required
+                    >
+                    <button type="submit" id="btnVerificar" class="btn-primary ctf-submit">
+                        🔓 Desbloquear CV
+                    </button>
+                </div>
+                <p id="ctfFeedback" class="ctf-feedback" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="js/ctf.js" defer></script>
+</body>
+
+</html>
